@@ -1,55 +1,147 @@
 #1
 
+import random
 
+def create_range_list(n):
+    #Создаёт список с помощью range() с одним параметром.
+    return list(range(n))
+
+def create_random_list(n):
+    #Создаёт список случайных чисел с помощью списочного выражения.
+    return [random.randint(0, 10) for _ in range(n)]
+
+def create_list_from_string(input_string):
+    #Создаёт список из строки с числами, разделёнными пробелами.
+    return list(map(int, input_string.split()))
+
+n = int(input("Введите число элементов списка: "))
+print("Список с range():", create_range_list(n))
+print("Случайный список:", create_random_list(n))
+string_input = input("Введите числа через пробел: ")
+print("Список из строки:", create_list_from_string(string_input))
 
 #2
 
-
+import random as r
+def f2():
+    a=[r.randrange(-10,10) for i in range(10)]
+    print(a)
+    print(a[:3])
+    print(a[-1])
+    print(a[1:5])
+    print(sum(a)-(a[0]+a[-1]))
+f2()
 
 #3
 
+def swap_parts(lst, k1, k2):
+    #Меняет местами левую и правую части списка
+    left_part = lst[:k1]
+    middle_part = lst[k1:k2]
+    right_part = lst[k2:]
+    return right_part + middle_part + left_part
 
+# Пример использования
+lst_input = list(map(int, input("Введите список через пробел: ").split()))
+k1, k2 = map(int, input("Введите k1 и k2: ").split())
+result = swap_parts(lst_input, k1, k2)
+print("Результат:", result)
 
 #4
 
+def f1(n):
+    return [11*(i+1) for i in range(n)]
+
+def f2(n):
+    a=[[i+1,10*(i+1)] for i in range(n)]
+    a1=[]
+    for i in range(len(a)):
+        a1+=[a[i][0]]
+        a1+=[a[i][1]]
+    return a1
+
+def f3(n):
+    a=[*[1, 10], *[2, 20], *[3, 30], *[4, 40], *[5, 50], *[6, 60], *[7, 70], *[8, 80], *[9, 90]]
+    if 1<=n<=9:
+        return a[:2*n]
+    return -1
+
+def f4():
+    a=[int(((i+2)*(-1)**i + ((i+2)*(-1)))/(-2) +(((i**2)*(-1)**(i+1)) + ((i**2)*(-1)))/(-2)) for i in range(1,21)]
+    return a
+
+def f5(n):
+    a=[[i+1,10*(i+1)] for i in range(n)]
+    a1=[b for c in a for b in c]
+    return a1
+
+n=int(input())
+print(f1(n))
+print(f2(n))
+print(f5(n))
+print(f4())
 
 
 #5
 
+import random as r
+def f5():
+    a=[r.randrange(-10,10) for i in range(r.randrange(5,15))]
+    print(a)
+    print(a.index(min(a)))
+    print(a.index(max(a)))
+    print(len(a))
+    print([[a.count(a[i]),a[i]] for i in range (len(a))])
+f5()
 
 
 #6
 
+def f6(s):
+    print("***".join(sorted(s.split())))
+    print("+++".join((sorted(s.split()))[::-1]))
+
+s="Возможно ли насыщение без пищи? Художник не ест, но питается собственной жертвой"
+f6(s)
 
 
 #7
 
+import random as r
 
+def f7():
+    const = [[r.randrange(101) for i in range(15)], [r.randrange(101) for i in range(15)],
+             [r.randrange(101) for i in range(15)], ["Figurine Joann Saintest" + str(i) for i in range(15)]]
+    memory = [[const[0][i] + const[1][i] + const[2][i], const[3][i], i] for i in range(15)]
+    memory2 = [const[0][i] + const[1][i] + const[2][i] for i in range(15)]
+    print(memory)
+    ind = memory2.index(min(memory2))
+    del memory[ind]
+    del memory2[ind]
+    ind = memory2.index(min(memory2))
+    del memory[ind]
+    del memory2[ind]
+    ind = memory2.index(min(memory2))
+    del memory[ind]
+    del memory2[ind]
+    ind = memory2.index(min(memory2))
+    del memory[ind]
+    del memory2[ind]
+    ind = memory2.index(min(memory2))
+    del memory[ind]
+    del memory2[ind]
+    memory2 = [str(memory[i][2]) + ": " + ", ".join(memory[i][1].capitalize().split()) for i in range(10)]
+    print(memory[0])
+    print(memory[1])
+    print(memory[2])
+    print(memory[3])
+    print(memory[4])
+    print(memory[5])
+    print(memory[6])
+    print(memory[7])
+    print(memory[8])
+    print(memory[9])
 
-#8
-
-
-
-#9
-
-
-
-#10
-
-
-
-#11
-
-
-
-#12
-
-
-
-#13
-
-
-
-#14
+f7()
 
 
