@@ -107,41 +107,18 @@ f6(s)
 
 #7
 
-import random as r
+import random
 
 def f7():
-    const = [[r.randrange(101) for i in range(15)], [r.randrange(101) for i in range(15)],
-             [r.randrange(101) for i in range(15)], ["Figurine Joann Saintest" + str(i) for i in range(15)]]
-    memory = [[const[0][i] + const[1][i] + const[2][i], const[3][i], i] for i in range(15)]
-    memory2 = [const[0][i] + const[1][i] + const[2][i] for i in range(15)]
-    print(memory)
-    ind = memory2.index(min(memory2))
-    del memory[ind]
-    del memory2[ind]
-    ind = memory2.index(min(memory2))
-    del memory[ind]
-    del memory2[ind]
-    ind = memory2.index(min(memory2))
-    del memory[ind]
-    del memory2[ind]
-    ind = memory2.index(min(memory2))
-    del memory[ind]
-    del memory2[ind]
-    ind = memory2.index(min(memory2))
-    del memory[ind]
-    del memory2[ind]
-    memory2 = [str(memory[i][2]) + ": " + ", ".join(memory[i][1].capitalize().split()) for i in range(10)]
-    print(memory[0])
-    print(memory[1])
-    print(memory[2])
-    print(memory[3])
-    print(memory[4])
-    print(memory[5])
-    print(memory[6])
-    print(memory[7])
-    print(memory[8])
-    print(memory[9])
-
+    math = [random.randrange(101) for i in range(15)]
+    rus = [random.randrange(101) for i in range(15)]
+    info = [random.randrange(101) for i in range(15)]
+    names = ["New False Dmitry" + " " + str(i) for i in range(15)]
+    res = [[math[i] + rus[i] + info[i], names[i], i] for i in range(15)]
+    best = sorted(res, key=lambda x: x[0], reverse=True)[:10]
+    for i in range(10):
+        print(str(best[i][0]) + ": " + best[i][1])
 f7()
+
 
 
