@@ -182,7 +182,6 @@ print(a)
 
 import random as r
 
-
 def gen(n):
     a = []
     for i in range(n):
