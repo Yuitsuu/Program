@@ -2,11 +2,11 @@
 
 def f(s):
     if len(s)<5:
-        print("короткая")
+        print("Короткая")
     elif len(s)<=10:
-        print("средняя")
+        print("Средняя")
     else:
-        print('длинная')
+        print('Длинная')
 
 f(input())
 
@@ -14,7 +14,7 @@ f(input())
 
 def f(x):
     if len(x) == 0:
-        print('строка пуста')
+        print('Строка пуста')
     else:
         print( x[0], x[-1] )
 
@@ -27,9 +27,9 @@ def palendrome(s):
     return s==s[::-1]
 s=input()
 if palendrome(s):
-    print("yes")
+    print("Да")
 else:
-    print("no")
+    print("Нет")
 
 #       4
 
