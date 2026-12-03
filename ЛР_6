@@ -1,6 +1,6 @@
 #       1
 
-#def f(s):
+def f(s):
     if len(s)<5:
         print("короткая")
     elif len(s)<=10:
