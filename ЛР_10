@@ -1,44 +1,180 @@
 #         1
 
+import numpy as np
 
+a = np.zeros(10, dtype=int)
+a[4] = 1
+
+print('1.1.', a)
+print('1.2.', np.arange(15))
+print('1.3.', np.linspace(3, 10, 12))
+print('1.4.', np.full(8, 3.2))
+print('1.5.', np.random.randint(12, 44, size=10))
 
 #         2
 
+import numpy as np
 
+a = np.random.randint(0, 10, size=(12, 12))
+b = np.random.random((3, 3, 2))
+
+c = np.zeros((5, 5), dtype=int)
+c[1:-1, 1:-1] = 1
+
+d = np.diag(np.arange(1, 5), k=1)
+e = np.tile(np.array([[1, 0], [0, 1]]), (4, 4))
+
+print('2.1.\n', a)
+print('2.2.\n', b)
+print('2.3.\n', c)
+print('2.4.\n', d)
+print('2.5.\n', e)
 
 #         3
 
+import numpy as np
 
+a = int(input('a = '))
+b = int(input('b = '))
+n = int(input('n = '))
+
+x = np.random.randint(a, b + 1, size=n)
+print('Массив:', x)
+print('3.1. Максимум:', x.max(), 'Минимум:', x.min())
+
+y = x.copy()
+y[x.argmax()] = -1
+print('3.2.', y)
+
+print('3.3.', np.sort(x)[::-1])
 
 #         4
 
+import numpy as np
 
+a = int(input('a = '))
+b = int(input('b = '))
+n = int(input('N = '))
+m = int(input('M = '))
+
+x = np.random.randint(a, b + 1, size=(n, m))
+print('Массив:\n', x)
+print( x.mean(axis=1, keepdims=True))
+
+print('4.1.\n', x - x.mean(axis=1, keepdims=True))
+
+i = int(input('Номер первой строки (от 1): ')) - 1
+j = int(input('Номер второй строки (от 1): ')) - 1
+y = x.copy()
+y[i] = x[j]
+y[j] = x[i]
+print('4.2.\n', y)
+
+print('4.3.\n', x.reshape(m, n))
+print('4.4.', x.ravel())
 
 #         5
 
+import numpy as np
 
+a = int(input('a = '))
+b = int(input('b = '))
+n = int(input('n = '))
+
+x = np.random.randint(a, b + 1, size=n)
+print('Массив:', x)
+print('5.1.', x[(x > 4) & (x % 3 == 0)])
+
+y = x.copy()
+mask = (y >= 4) & (y <= 7)
+y[mask] = -y[mask]
+print('5.2.', y)
+
+z = np.random.randint(a, b + 1, size=n)
+print('Второй массив:', z)
+print('5.3. Совпадений:', np.count_nonzero(x == z))
 
 #         6
 
+import numpy as np
 
+
+def nearest(x, value):
+    distances = np.abs(x - value)
+    closest = np.isclose(distances, distances.min(), rtol=3e-15, atol=0)
+    return x[closest.argmax()]
+
+
+if __name__ == '__main__':
+    a = float(input('a = '))
+    b = float(input('b = '))
+    n = int(input('n = '))
+    value = float(input('Число: '))
+
+    x = np.random.uniform(a, b, size=n)
+    print('Массив:', x)
+    print('Ближайшее значение:', nearest(x, value))
 
 #         7
 
+import numpy as np
 
+
+def largest(x, k):
+    return np.sort(x)[::-1][:k]
+
+
+if __name__ == '__main__':
+    a = float(input('a = '))
+    b = float(input('b = '))
+    n = int(input('n = '))
+    k = int(input('k = '))
+
+    x = np.random.uniform(a, b, size=n)
+    print('Массив:', x)
+    print('Наибольшие значения:', largest(x, k))
 
 #         8
 
+import numpy as np
 
+a = int(input('a = '))
+b = int(input('b = '))
+n = int(input('N = '))
+m = int(input('M (не равно N) = '))
+while m == n:
+    m = int(input('M (не равно N) = '))
+
+x = np.random.randint(a, b + 1, size=(n, m))
+y = np.random.randint(a, b + 1, size=(m, n))
+
+print('Первая матрица:\n', x)
+print('Вторая матрица:\n', y)
+print('8.1. Произведение:\n', x @ y)
+
+x = np.random.randint(a, b + 1, size=(n, n))
+y = np.random.randint(a, b + 1, size=(n, n))
+
+print('Первая квадратная матрица:\n', x)
+print('Вторая квадратная матрица:\n', y)
+print('8.2. Диагональ произведения:', np.diag(x @ y))
 
 #         9
 
+import numpy as np
 
+x = np.random.randint(0, 10, size=(16, 16))
+sums = x.reshape(4, 4, 4, 4).sum(axis=(1, 3))
+
+print('Массив:\n', x)
+print('Суммы по блокам 4×4:\n', sums)
 
 #         10
 
+import numpy as np
 
+x = np.random.randint(0, 10, size=(2, 3, 2, 4))
+sums = x.sum(axis=(-2, -1))
 
-#         11
-
-
-
+print('Массив:\n', x)
+print('Суммы по последним двум осям:\n', sums)
