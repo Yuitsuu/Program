@@ -143,23 +143,7 @@ def f8():
 
 f8()
 
-#         9
 
-def f9():
-    a = []
-    while True:
-        s = input()
-        if ":" in s:
-            a.append([s.split(": ")[0], int(s.split(": ")[1])])
-        else:
-            break
-    a = dict(a)
-    n = int(s)
-    k = int(input())
-    for key in a:
-        print(key, a[key])
-    print("Vsego knig:", sum(a.values()))
-    print(len(a) > n)
     if len(a) > n:
 
 f9()
