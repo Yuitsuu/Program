@@ -71,11 +71,11 @@ def f5(a,b):
     print(a.union(b))
     print(a.intersection(b))
     print(a.difference(b))
-    print(a.union(b).difference(a.intersection(b)))
+    print(a.symmetric_difference(b))
 
+a=set(i**2 for i in range(13))  #учатся
+b=set(2*i+4 for i in range(26)) #работают
 
-a=set(i**2 for i in range(12))
-b=set(2*i+9 for i in range(24))
 print(a)
 print(b)
 f5(a,b)
@@ -108,29 +108,22 @@ print(f6(s1,s2))
 
 def f7(n):
     d = {"Иванов_Расходы:": 0, "Петров_Расходы:": 0}
-    a = []
-    for i in range(n):
-        s = input()
-        a.append(s.split())
-    for i in range(len(a)):
-        if str(a[i][0]) + "_" + str(a[i][1]) in d:
-            d[str(a[i][0]) + "_" + str(a[i][1])] += int(a[i][2])
-        else:
-            d[str(a[i][0]) + "_" + str(a[i][1])] = int(a[i][2])
-        d[str(a[i][0]) + "_Расходы:"] += int(a[i][3]) * int(a[i][2])
-    print("Иванов:")
-    for i in d:
-        if "Иванов" in i and "_Расходы:" not in i:
-            print(i[i.index("_") + 1:], d[i])
-    print("Расходы:", d["Иванов_Расходы:"])
-    print("Петров:")
-    for i in d:
-        if "Петров" in i and "_Расходы:" not in i:
-            print(i[i.index("_") + 1:], d[i])
-    print("Расходы:", d["Петров_Расходы:"])
 
+    for i in range(n):
+        a = input().split()
+        d[a[0] + "_" + a[1]] = d.get(a[0] + "_" + a[1], 0) + int(a[2])
+        d[a[0] + "_Расходы:"] += int(a[3]) * int(a[2])
+
+    for name in ["Иванов", "Петров"]:
+        print(name + ":")
+        for key in d:
+            if key.startswith(name + "_") and "_Расходы:" not in key:
+                print(key[len(name) + 1:], d[key])
+        print("Расходы:", d[name + "_Расходы:"])
+        print(' ')
 
 f7(6)
+   
 
 #         8
 
