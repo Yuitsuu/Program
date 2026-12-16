@@ -1,10 +1,10 @@
 #         1
 
 def f1(s):
-    sMn=""
+    n=""
     for i in set(s):
-        sMn+=i
-    print(sMn)
+        n+=i
+    print(n)
     print(len(set(s)))
 
 s=input()
