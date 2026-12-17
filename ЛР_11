@@ -10,31 +10,24 @@ print(re.sub(r'1', 'один', text))
 import re
 
 text = 'всем привет #0b1f3C вот такие пироги'
-colors = re.findall(r'#[0-9a-fA-F]{6}(?!\w)', text, flags=re.IGNORECASE)
+colors = re.findall(r'#[0-9a-fA-F]{6}\b', text)
 print(colors)
 
 #         3
 
 import re
 
-text = 'Всем охаёшечки даттебаёшечки я анимешник...'
-words = re.findall(r'\b[аеёиоуыэюя][а-яё]*\b', text, flags=re.IGNORECASE)
+text = 'Всем охаёшечки даттебаёшечки я Аниме бог...'
+words = re.findall(r'\b[аеёиоуыэюяАЕЁИОУЫЭЮЯ][а-яё]\w*', text)
 print(words)
 
 #         4
 
 import re
 
+
 text = '42:73 наступит в 12:20'
-pattern = r'(?:[01][0-9]|2[0-3]):[0-5][0-9]'
-candidates = re.findall(r'[0-9]+(?::[0-9]+)+', text)
-times = []
-
-for value in candidates:
-    if re.fullmatch(pattern, value):
-        times.append(value)
-
-print(times)
+print(re.findall(r"\b(?:[01]\d|2[0-3]):[0-5]\d\b", text))
 
 #         5
 
@@ -59,55 +52,51 @@ value = r'[0-9]+(?:[.,][0-9]+)?'
 dollars = rf'\${value}(?![0-9]|[.,][0-9])'
 other = rf'(?<![\w$])(?<![0-9][.,]){value}[\s]*(?:руб\b|€)'
 pattern = rf'{dollars}|{other}'
-print(re.findall(pattern, text, flags=re.IGNORECASE))
+print(re.findall(pattern, text))
 
 #         7
 
-from pathlib import Path
+import re
+def write_line_sums(src_name, dst_name):
+    with open(src_name, encoding="utf-8") as src, \
+         open(dst_name, "w", encoding="utf-8") as dst:
+        for line in src:
+            numbers = [int(n) for n in re.findall(r"-?\d+", line)]
+            dst.write(f"{sum(numbers)}\n")
 
 
-def write_line_sums(input_file, output_file):
-    with open(input_file, encoding='utf-8-sig') as source:
-        sums = [sum(map(int, line.split())) for line in source]
-
-    with open(output_file, 'w', encoding='utf-8') as result:
-        for total in sums:
-            result.write(f'{total}\n')
-
-
-if __name__ == '__main__':
-    folder = Path(__file__).resolve().parent
-    output_file = folder / 'sums.txt'
-    write_line_sums(folder / 'numbers.txt', output_file)
-    print(output_file.read_text(encoding='utf-8'), end='')
+with open("numbers.txt", "w", encoding="utf-8") as f:
+    f.write("1 2 3\n10   -5  7\n\n100\n")
+write_line_sums("numbers.txt", "sums.txt")
+with open("sums.txt", encoding="utf-8") as f:
+    print(f.read())
 
 #         8
 
-from itertools import zip_longest
-from pathlib import Path
+def first_diff_line(name1, name2):
+    with open(name1, encoding="utf-8") as f1, \
+         open(name2, encoding="utf-8") as f2:
+        for num, (line1, line2) in enumerate(zip(f1, f2), start=1):
+            if line1 != line2:
+                return num
 
-
-def first_different_line(first_file, second_file):
-    with open(first_file, encoding='utf-8-sig') as first, \
-            open(second_file, encoding='utf-8-sig') as second:
-        for number, (left, right) in enumerate(zip_longest(first, second), 1):
-            if left is None or right is None:
-                return number
-            if left.rstrip('\n') != right.rstrip('\n'):
-                return number
+        if next(f1, None) is not None or next(f2, None) is not None:
+            return num + 1
     return 0
 
+with open("a.txt", "w", encoding="utf-8") as f:
+    f.write("один\nдва\nтри\n")
+with open("b.txt", "w", encoding="utf-8") as f:
+    f.write("один\nдва\nТРИ\n")
+print(first_diff_line("a.txt", "b.txt"))
 
-if __name__ == '__main__':
-    folder = Path(__file__).resolve().parent
-    first = folder / 'text1.txt'
-    second = folder / 'text2.txt'
-    print('первая отличающаяся строка:', first_different_line(first, second))
+with open("c.txt", "w", encoding="utf-8") as f:
+    f.write("один\nдва\nтри\n")
+print(first_diff_line("a.txt", "c.txt"))
 
 #         9
 
 import re
-from pathlib import Path
 
 def word_frequency(filename):
     with open(filename, encoding='utf-8-sig') as source:
@@ -119,14 +108,12 @@ def word_frequency(filename):
     for word in words:
         counts[word] = counts.get(word, 0) + 1
 
-    return dict(sorted(counts.items(), key=lambda x: x[1], reverse=True))
+    return dict(sorted(counts.items()))
 
-if __name__ == '__main__':
-    folder = Path(__file__).resolve().parent
-    for name in ('input.txt', 'kapitanskaya_dochka.txt'):
-        frequencies = word_frequency(folder / name)
-        print(name)
-        print('всего слов:', sum(frequencies.values()))
-        print('разных слов:', len(frequencies))
-        print('первые 10:', dict(list(frequencies.items())[:10]))
-        print()
+frequencies = word_frequency('input.txt')
+print('всего слов:', sum(frequencies.values()))
+print('разных слов:', len(frequencies))
+print('первые 10 (по алфавиту):', dict(list(frequencies.items())[:10]))
+
+top10 = dict(sorted(frequencies.items(), key=lambda x: x[1], reverse=True)[:10])
+print('топ-10 по частоте:', top10)
