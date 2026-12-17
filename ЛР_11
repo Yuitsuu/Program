@@ -2,7 +2,7 @@
 
 import re
 
-text = 'кс 1 а дота два'
+text = 'На столе остался только 1 билет на поезд'
 print(re.sub(r'1', 'один', text))
 
 #         2
@@ -17,7 +17,7 @@ print(colors)
 
 import re
 
-text = 'всем алоха я крутой аграрный сельчанин'
+text = 'Всем охаёшечки даттебаёшечки я анимешник...'
 words = re.findall(r'\b[аеёиоуыэюя][а-яё]*\b', text, flags=re.IGNORECASE)
 print(words)
 
