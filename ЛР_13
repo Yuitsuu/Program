@@ -1,1 +1,82 @@
+#         1
 
+from decimal import Decimal
+
+a = Decimal(input())
+b = Decimal(input())
+
+print(a + b)
+
+
+#         2
+
+from datetime import time
+
+s1 = input()
+s2 = input()
+
+t1 = time(int(s1[0:2]), int(s1[3:5]), int(s1[6:8]))
+t2 = time(int(s2[0:2]), int(s2[3:5]), int(s2[6:8]))
+
+diff = ((t2.hour - t1.hour) * 3600
+        + (t2.minute - t1.minute) * 60
+        + (t2.second - t1.second))
+
+print(diff)
+
+#         3
+
+from datetime import date
+
+s = input()
+try:
+    date(int(s[0:4]), int(s[5:7]), int(s[8:10]))
+    print("Да")
+except ValueError:
+    print("Нет")
+
+#         4
+
+from datetime import date, timedelta
+
+s = input()
+n = int(input())
+
+d = date(int(s[0:4]), int(s[5:7]), int(s[8:10]))
+print(d + timedelta(days=n)) 
+
+#         5
+
+from datetime import datetime
+
+s = input()
+
+dt = datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+print(dt.strftime("%d.%m.%Y %H:%M")) 
+
+#         6
+
+from datetime import date
+
+s1 = input()
+s2 = input()
+
+d1 = date(int(s1[0:4]), int(s1[5:7]), int(s1[8:10]))
+d2 = date(int(s2[0:4]), int(s2[5:7]), int(s2[8:10]))
+
+if d1 < d2:
+    print("Первая")
+elif d1 > d2:
+    print("Вторая")
+else:
+    print("Равны") 
+
+
+#         7
+
+from decimal import Decimal
+
+a = Decimal(input())
+b = Decimal(input())
+
+print(a * b)
