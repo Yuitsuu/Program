@@ -138,7 +138,7 @@ def f8():
             for i in range(2):
                 for key in obl[i]:
                     if key == s:
-                        print(obl[i][key])
+                        print(obl[i][key] + "область")
 
 
 f8()
