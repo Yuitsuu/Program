@@ -58,17 +58,16 @@ print(re.findall(pattern, text))
 
 import re
 def write_line_sums(src_name, dst_name):
-    with open(src_name, encoding="utf-8") as src, \
-         open(dst_name, "w", encoding="utf-8") as dst:
+    with open(src_name) as src, \
+         open(dst_name, "w") as dst:
         for line in src:
             numbers = [int(n) for n in re.findall(r"-?\d+", line)]
             dst.write(f"{sum(numbers)}\n")
 
-
-with open("numbers.txt", "w", encoding="utf-8") as f:
+with open("numbers.txt", "w") as f:
     f.write("1 2 3\n10   -5  7\n\n100\n")
 write_line_sums("numbers.txt", "sums.txt")
-with open("sums.txt", encoding="utf-8") as f:
+with open("sums.txt") as f:
     print(f.read())
 
 #         8
