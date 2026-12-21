@@ -57,18 +57,23 @@ print(re.findall(pattern, text))
 #         7
 
 import re
-def write_line_sums(src_name, dst_name):
-    with open(src_name) as src, \
-         open(dst_name, "w") as dst:
-        for line in src:
-            numbers = [int(n) for n in re.findall(r"-?\d+", line)]
-            dst.write(f"{sum(numbers)}\n")
 
-with open("numbers.txt", "w") as f:
-    f.write("1 2 3\n10   -5  7\n\n100\n")
-write_line_sums("numbers.txt", "sums.txt")
-with open("sums.txt") as f:
-    print(f.read())
+f=open("f7.txt","r",encoding="utf-8")
+a=open("ans7.txt","a",encoding="utf-8")
+
+def f7(f,a):
+    s=f.readline()
+    while s!="":
+        a=s.split()
+        s=0
+        for ch in a:
+            s+=int(ch)
+        a.writelines(str(s)+"\n")
+        s=f.readline()
+    f.close()
+    a.close()
+
+f7(f,a)
 
 #         8
 
@@ -96,23 +101,25 @@ print(first_diff_line("a.txt", "c.txt"))
 #         9
 
 import re
+def d(g,enc='utf-8'):
+    with open(g, 'r', encoding=enc) as f:
+        text = f.read().lower()
+        t=re.sub(r'<.*?>', ' ', text)
+        clean = re.sub(r'[^а-яё]', ' ', t)
+        words = re.split(r'\s+', clean.strip())
+        freq = {}
+        for word in words:
+            if word:
+                freq[word] = freq.get(word, 0) + 1
+        return dict(sorted(freq.items()))
 
-def word_frequency(filename):
-    with open(filename, encoding='utf-8-sig') as source:
-        text = source.read()
-
-    words = re.findall(r'[а-яё]+', text.lower())
-
-    counts = {}
-    for word in words:
-        counts[word] = counts.get(word, 0) + 1
-
-    return dict(sorted(counts.items()))
-
-frequencies = word_frequency('input.txt')
-print('всего слов:', sum(frequencies.values()))
-print('разных слов:', len(frequencies))
-print('первые 10 (по алфавиту):', dict(list(frequencies.items())[:10]))
-
+dict_input= d("input.txt")
+dict_dubrovsky= d("Chehov.txt","cp1251")
+print("Файл 1: input.txt")
+print(len(dict_input))
+print(sum(dict_input.values()))
+print("Файл 2: Chehov.txt")
+print(len(dict_dubrovsky))
+print(sum(dict_dubrovsky.values()))
 top10 = dict(sorted(frequencies.items(), key=lambda x: x[1], reverse=True)[:10])
 print('топ-10 по частоте:', top10)
