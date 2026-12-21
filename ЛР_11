@@ -77,26 +77,27 @@ f7(f,a)
 
 #         8
 
-def first_diff_line(name1, name2):
-    with open(name1, encoding="utf-8") as f1, \
-         open(name2, encoding="utf-8") as f2:
-        for num, (line1, line2) in enumerate(zip(f1, f2), start=1):
-            if line1 != line2:
-                return num
+a=open("text1.txt","r",encoding="utf-8")
+b=open("text2.txt","r",encoding="utf-8")
 
-        if next(f1, None) is not None or next(f2, None) is not None:
-            return num + 1
-    return 0
+def f8(a,b):
+    s1=a.readline()
+    s2=b.readline()
+    i=1
+    while s1!="":
+        if s1!=s2:
+            return fFinal(i)
+        i+=1
+        s1=a.readline()
+        s2=b.readline()
+    return fFinal(0)
 
-with open("a.txt", "w", encoding="utf-8") as f:
-    f.write("один\nдва\nтри\n")
-with open("b.txt", "w", encoding="utf-8") as f:
-    f.write("один\nдва\nТРИ\n")
-print(first_diff_line("a.txt", "b.txt"))
+def fFinal(i):
+    a.close()
+    b.close()
+    return i
 
-with open("c.txt", "w", encoding="utf-8") as f:
-    f.write("один\nдва\nтри\n")
-print(first_diff_line("a.txt", "c.txt"))
+print(f8(a,b))
 
 #         9
 
