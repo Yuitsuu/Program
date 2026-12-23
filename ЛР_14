@@ -1,1 +1,50 @@
+import argparse
+
+def main():
+    parser = argparse.ArgumentParser (description='Программа для записи текста в файл, его чтения и анализа.')
+    parser.add_argument('text', type=str, nargs='?', default=None,
+                        help='Текст, который будет записан в файл')
+    parser.add_argument('-f', '--file', type=str, default='Task1_output.txt',
+                        help='Имя файла (по умолчанию: Task1_output.txt)')
+    parser.add_argument('-r', '--read', action='store_true',
+                        help='Вывести содержимое файла, не изменяя его')
+    parser.add_argument('-c', '--count', type=str, choices=['words', 'lines'],
+                        help='Подсчитать количество слов (words) или строк (lines) в файле')
+    args = parser.parse_args()
+
+    # Задача 3:
+    if args.text is None and not args.read and args.count is None:
+        parser.error('не передан текст для записи. Укажите текст позиционным '
+                     'аргументом или используйте флаги -r/--read, -c/--count')
+
+    # Задача 4:
+    if args.read:
+        try:
+            with open(args.file, 'r', encoding='utf-8') as f:
+                print(f.read())
+        except FileNotFoundError:
+            parser.error(f'файл "{args.file}" не найден')
+        return
+
+    # Задача 5: 
+    if args.count is not None:
+        try:
+            with open(args.file, 'r', encoding='utf-8') as f:
+                content = f.read()
+        except FileNotFoundError:
+            parser.error(f'файл "{args.file}" не найден')
+        if args.count == 'words':
+            print(f'Количество слов в файле "{args.file}": {len(content.split())}')
+        else:
+            print(f'Количество строк в файле "{args.file}": {len(content.splitlines())}')
+        return
+
+    # Задачи 1–2: запись текста в файл
+    with open(args.file, 'w', encoding='utf-8') as f:
+        f.write(args.text)
+    print(f'Текст записан в файл "{args.file}"')
+
+
+if __name__ == '__main__':
+    main()
 
