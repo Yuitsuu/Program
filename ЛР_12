@@ -1,44 +1,85 @@
 #         1
 
+import urllib.request
+import json
 
+url = "https://jsonplaceholder.typicode.com/users"
+
+with urllib.request.urlopen(url) as response:
+    users = json.loads(response.read().decode("utf-8"))
+
+for user in users:
+    print(f"Имя: {user['name']}")
+    print(f"Город: {user['address']['city']}")
+    print(f"Телефон: {user['phone']}")
+    print("-" * 30)
 
 #         2
 
+import csv
+
+a = "data.csv"
+
+with open(a, "r", newline="", encoding="cp1251") as f:
+    reader = csv.reader(f, delimiter=";")
+    header = next(reader)
+    print("Столбцы:", header)
+    print("-" * 60)
+    for row in reader:
+        print(row)
+        if reader.line_num > 5:
+            break
+
+with open(a, "r", newline="", encoding="cp1251") as f:
+    reader = csv.DictReader(f, delimiter=";")
+    print("\nЧтение через DictReader:")
+    for row in reader:
+        print(f"Значения: {dict(row)}")
+        if reader.line_num > 5:
+            break
 
 
 #         3
 
+import csv
+
+total = 0
+
+with open("numbers.csv", "r", newline="", encoding="utf-8") as f:
+    reader = csv.reader(f)
+    next(reader)
+    for row in reader:
+        row_sum = sum(int(x) for x in row)
+        print(f"{row} -> сумма строки: {row_sum}")
+        total += row_sum
+
+print(f"Общий итог: {total}")
 
 
 #         4
 
+import csv
+import json
 
+CSV_IN = "data.csv"
+JSON_OUT = "data.json"
+JSON_IN = "data.json"
+CSV_OUT = "data_from_json.csv"
 
-#         5
+with open(CSV_IN, "r", newline="", encoding="cp1251") as f:
+    data = list(csv.DictReader(f, delimiter=";"))
 
+with open(JSON_OUT, "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=4)
 
+with open(JSON_IN, "r", encoding="utf-8") as f:
+    users = json.load(f)
 
-#         6
+with open(CSV_OUT, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=users[0].keys(), delimiter=";")
+    writer.writeheader()
+    writer.writerows(users)
 
-
-
-#         7
-
-
-
-#         8
-
-
-
-#         9
-
-
-
-#         10
-
-
-
-#         11
-
+print("Готово: data.json и data_from_json.csv созданы")
 
 
